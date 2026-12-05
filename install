@@ -1,0 +1,6 @@
+#!/bin/bash
+
+sudo snap install --classic code
+sudo apt install g++
+
+sudo apt install freeglut3-dev libglew-dev ocl-icd-opencl-dev opencl-headers
