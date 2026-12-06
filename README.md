@@ -1,6 +1,16 @@
 # Alpha
 
-Alpha is a C++ research simulator for exploring physical field equations in an interactive 3D view. I used Alpha to produce the numerical simulation figures in my paper [*Classical World Theory*](https://www.researchgate.net/publication/295883107_Classical_World_Theory) (CWT).
+Alpha is a C++ research simulator I developed around 2016 to explore physical field equations in an interactive 3D view. I used Alpha to produce the numerical simulation figures in my paper [*Classical World Theory*](https://www.researchgate.net/publication/295883107_Classical_World_Theory) (CWT). I first made the source code publicly available in 2026.
+
+![Animated preview of the Alpha simulation](docs/images/Simulation.gif)
+
+## About Alpha
+
+Classical world theory is a proposed geometric framework that brings gravitation, electromagnetism, and dark energy into a common field equation. The paper develops a numerical formulation based on the BSSN formulation of numerical relativity and uses Alpha to explore initial solutions. [*Classical World Theory*, Section 4](https://www.researchgate.net/publication/295883107_Classical_World_Theory)
+
+Alpha uses OpenGL for visualization and OpenCL for GPU computation. You can move through field slices, view vector fields, and render scalar fields as volumes. The source also contains configurations for other models, including Maxwell, Einstein–Maxwell, and Klein–Gordon equations.
+
+The model is selected at build time through `CARRIER` and `EQUATION` in [`src/Alpha.h`](src/Alpha.h). The current source selects the complex world equation (`_C_012`). For the published classical simulation settings, see [Sections 4.7.2–4.7.3 of *Classical World Theory*](https://www.researchgate.net/publication/295883107_Classical_World_Theory).
 
 ## Simulation images from the Classical World Theory paper
 
@@ -11,14 +21,6 @@ Alpha is a C++ research simulator for exploring physical field equations in an i
 ![Side-by-side volume renderings of the BSSN metric component for Einstein–Maxwell theory and electrogravitation](docs/images/cwt-gravity-comparison.png)
 
 **Figure 2.** Volume renderings of the same BSSN metric component at timestep 100 for Einstein–Maxwell theory (left) and electrogravitation (right), using the same visualization settings. [*Classical World Theory*, p. 161](https://www.researchgate.net/publication/295883107_Classical_World_Theory)
-
-## About Alpha
-
-Classical world theory is a proposed geometric framework that brings gravitation, electromagnetism, and dark energy into a common field equation. The paper develops a numerical formulation based on the BSSN formulation of numerical relativity and uses Alpha to explore initial solutions. [*Classical World Theory*, Section 4](https://www.researchgate.net/publication/295883107_Classical_World_Theory)
-
-Alpha uses OpenGL for visualization and OpenCL for GPU computation. You can move through field slices, view vector fields, and render scalar fields as volumes. The source also contains configurations for other models, including Maxwell, Einstein–Maxwell, and Klein–Gordon equations.
-
-The model is selected at build time through `CARRIER` and `EQUATION` in [`src/Alpha.h`](src/Alpha.h). The current source selects the complex world equation (`_C_012`). For the published classical simulation settings, see [Sections 4.7.2–4.7.3 of *Classical World Theory*](https://www.researchgate.net/publication/295883107_Classical_World_Theory).
 
 ## Installation
 
@@ -43,7 +45,7 @@ g++ -O2 -fopenmp src/Alpha.c++ -o Alpha -lGLEW -lglut -lGLU -lGL -lOpenCL
 
 Start Alpha in a window with `./Alpha -w`. Use `./Alpha` for fullscreen, or `./Alpha -w 1280 720` to specify a window size. Press **F1** in the simulation window for the controls available in your build.
 
-![Alpha simulation window at startup](docs/images/Screenshot.png)
+![Alpha displaying scalar fields and switching between field views](docs/images/Fields.gif)
 
 | Control | Action |
 | --- | --- |
