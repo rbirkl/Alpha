@@ -64,6 +64,10 @@ Start Alpha in a window with `./Alpha -w`. Use `./Alpha` for fullscreen, or `./A
 
 Field controls depend on the selected model. Press **Enter** to restore the visualization if you’ve turned it off and want to see the help overlay again.
 
+## License
+
+Alpha is released under the [MIT License](LICENSE).
+
 ## Liability
 
 Alpha is provided “as is,” without warranty of any kind. The author is not liable for damages arising from the use of Alpha.

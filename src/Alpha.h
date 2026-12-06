@@ -1,3 +1,10 @@
+/*
+ * Copyright (c) 2026 Reiner Birkl
+ *
+ * Licensed under the MIT License.
+ * See LICENSE in the root of this repository for details.
+ */
+
 /*RECOMMENDED EXTERNAL SETTINGS
     deactivate Sync to VBlank for massive visualization speed increase
     4 x Antialiasing for better line and text visualization*/
