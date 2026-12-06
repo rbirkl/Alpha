@@ -13622,22 +13622,22 @@ void initialConfiguration()
           #endif                																																																																									  //    |   |
         #elif (EQUATION==_12 || EQUATION==_012 || EQUATION==_C_012) && UPDATE__E_U==0			 																					 																								//    |   |
             /*Due to @D87, the initial constraint																																									   														                    //    |   |
-                E^a=2*(phi*A_a-grad_a phi)+K*A_a/3																																				   													 															//    |   |
+                E^a=2*(phi*A_a-grad_a phi+K*A_a/3)																																				   													 															//    |   |
               has to be obeyed (the cases EQUATION==_12, EQUATION==_012 and EQUATION==_C_012 require g_{alpha,beta}=eta_{alpha,beta}).*/						   															//    |   |
           }																																																																						 															//    |   |
           #pragma omp parallel for																																															 											 															//    |   |
           F_GRID{																																															 																				 															//    |   |
-          COUT_GRID("E^a         = 2*(phi*A_a-grad_a phi)+K*A_a/3")															              																																	 		//    |   |
+          COUT_GRID("E^a         = 2*(phi*A_a-grad_a phi+K*A_a/3)")															              																																	 		//    |   |
           #if EQUATION!=_C_012													              																																	 		                                        //    |   |
             variables->E_U[gZ][gY][gX].x= 2*( variables->phi[gZ][gY][gX]*variables->A_D[gZ][gY][gX].x				 																				     													  //<-------
-                                             -(variables->phi[gZ][gY][r(gX+1,XS)]-variables->phi[gZ][gY][r(gX-1,XS)])*I_2_D_A.x)				 								 														//<---    |
-                                         +INFINITY__K*variables->A_D[gZ][gY][gX].x/3;                                                                                               //<-------
+                                             -(variables->phi[gZ][gY][r(gX+1,XS)]-variables->phi[gZ][gY][r(gX-1,XS)])*I_2_D_A.x				 								 														  //<---    |
+                                             +INFINITY__K*variables->A_D[gZ][gY][gX].x/3);                                                                                          //<-------
             variables->E_U[gZ][gY][gX].y= 2*( variables->phi[gZ][gY][gX]*variables->A_D[gZ][gY][gX].y				 																				     														//<-------
-                                             -(variables->phi[gZ][r(gY+1,YS)][gX]-variables->phi[gZ][r(gY-1,YS)][gX])*I_2_D_A.y)				 								 													  //<---    |
-                                         +INFINITY__K*variables->A_D[gZ][gY][gX].y/3;                                                                                               //<-------
+                                             -(variables->phi[gZ][r(gY+1,YS)][gX]-variables->phi[gZ][r(gY-1,YS)][gX])*I_2_D_A.y				 								 													    //<---    |
+                                             +INFINITY__K*variables->A_D[gZ][gY][gX].y/3);                                                                                          //<-------
             variables->E_U[gZ][gY][gX].z= 2*( variables->phi[gZ][gY][gX]*variables->A_D[gZ][gY][gX].z				 																				     														//<-------
-                                             -(variables->phi[r(gZ+1,ZS)][gY][gX]-variables->phi[r(gZ-1,ZS)][gY][gX])*I_2_D_A.z)				 								 													  //<---    |
-                                         +INFINITY__K*variables->A_D[gZ][gY][gX].z/3;                                                                                               //<-------
+                                             -(variables->phi[r(gZ+1,ZS)][gY][gX]-variables->phi[r(gZ-1,ZS)][gY][gX])*I_2_D_A.z				 								 													    //<---    |
+                                             +INFINITY__K*variables->A_D[gZ][gY][gX].z/3);                                                                                          //<-------
           #else                                                                                                                                                                     //    |   |
             COMPLEX K   =COMPLEX(INFINITY__K);                                                                                                                                      //    |   |
             REAL K_r    =K.real(),                                                                                                                                                  //    |   |
@@ -13651,23 +13651,23 @@ void initialConfiguration()
                  A_a_y_i=variables->A_D[gZ][gY][gX].s5,                                                                                                                             //    |   |
                  A_a_z_i=variables->A_D[gZ][gY][gX].s6;                                                                                                                             //    |   |
             variables->E_U[gZ][gY][gX].x = 2*( phi_r*A_a_x_r-phi_i*A_a_x_i				 																				     													                            //<-------
-                                              -(variables->phi[gZ][gY][r(gX+1,XS)].real()-variables->phi[gZ][gY][r(gX-1,XS)].real())*I_2_D_A.x)				 								 							//<---    |
-                                          +(K_r*A_a_x_r-K_i*A_a_x_i)/3;                                                                                                             //<-------
+                                              -(variables->phi[gZ][gY][r(gX+1,XS)].real()-variables->phi[gZ][gY][r(gX-1,XS)].real())*I_2_D_A.x				 								 							//<---    |
+                                              +(K_r*A_a_x_r-K_i*A_a_x_i)/3);                                                                                                        //<-------
             variables->E_U[gZ][gY][gX].y = 2*( phi_r*A_a_y_r-phi_i*A_a_y_i				 																				     													                            //<-------
-                                              -(variables->phi[gZ][r(gY+1,YS)][gX].real()-variables->phi[gZ][r(gY-1,YS)][gX].real())*I_2_D_A.y)				 								 							//<---    |
-                                          +(K_r*A_a_y_r-K_i*A_a_y_i)/3;                                                                                                             //<-------
+                                              -(variables->phi[gZ][r(gY+1,YS)][gX].real()-variables->phi[gZ][r(gY-1,YS)][gX].real())*I_2_D_A.y				 								 							//<---    |
+                                              +(K_r*A_a_y_r-K_i*A_a_y_i)/3);                                                                                                        //<-------
             variables->E_U[gZ][gY][gX].z = 2*( phi_r*A_a_z_r-phi_i*A_a_z_i				 																				     													                            //<-------
-                                              -(variables->phi[r(gZ+1,ZS)][gY][gX].real()-variables->phi[r(gZ-1,ZS)][gY][gX].real())*I_2_D_A.z)				 								 							//<---    |
-                                          +(K_r*A_a_z_r-K_i*A_a_z_i)/3;                                                                                                             //<-------
+                                              -(variables->phi[r(gZ+1,ZS)][gY][gX].real()-variables->phi[r(gZ-1,ZS)][gY][gX].real())*I_2_D_A.z				 								 							//<---    |
+                                              +(K_r*A_a_z_r-K_i*A_a_z_i)/3);                                                                                                        //<-------
             variables->E_U[gZ][gY][gX].s4= 2*( phi_r*A_a_x_i+phi_i*A_a_x_r                            				 																				     													//<-------
-                                              -(variables->phi[gZ][gY][r(gX+1,XS)].imag()-variables->phi[gZ][gY][r(gX-1,XS)].imag())*I_2_D_A.x)				 								 							//<---    |
-                                          +(K_r*A_a_x_i+K_i*A_a_x_r)/3;                                                                                                             //<-------
+                                              -(variables->phi[gZ][gY][r(gX+1,XS)].imag()-variables->phi[gZ][gY][r(gX-1,XS)].imag())*I_2_D_A.x				 								 							//<---    |
+                                              +(K_r*A_a_x_i+K_i*A_a_x_r)/3);                                                                                                        //<-------
             variables->E_U[gZ][gY][gX].s5= 2*( phi_r*A_a_y_i+phi_i*A_a_y_r				 																				     													                            //<-------
-                                              -(variables->phi[gZ][r(gY+1,YS)][gX].imag()-variables->phi[gZ][r(gY-1,YS)][gX].imag())*I_2_D_A.y)				 								 							//<---    |
-                                          +(K_r*A_a_y_i+K_i*A_a_y_r)/3;                                                                                                             //<-------
+                                              -(variables->phi[gZ][r(gY+1,YS)][gX].imag()-variables->phi[gZ][r(gY-1,YS)][gX].imag())*I_2_D_A.y				 								 							//<---    |
+                                              +(K_r*A_a_y_i+K_i*A_a_y_r)/3);                                                                                                        //<-------
             variables->E_U[gZ][gY][gX].s6= 2*( phi_r*A_a_z_i+phi_i*A_a_z_r				 																				     													                            //<-------
-                                              -(variables->phi[r(gZ+1,ZS)][gY][gX].imag()-variables->phi[r(gZ-1,ZS)][gY][gX].imag())*I_2_D_A.z)				 								 							//<---    |
-                                          +(K_r*A_a_z_i+K_i*A_a_z_r)/3;                                                                                                             //<-------
+                                              -(variables->phi[r(gZ+1,ZS)][gY][gX].imag()-variables->phi[r(gZ-1,ZS)][gY][gX].imag())*I_2_D_A.z				 								 							//<---    |
+                                              +(K_r*A_a_z_i+K_i*A_a_z_r)/3);                                                                                                        //<-------
           #endif 																									 																																		 									 														//    |   
         #endif 																									 																																		 									 														  //    |
       } 																									 																																				   									 															//    |
